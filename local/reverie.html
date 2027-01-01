@@ -54,7 +54,7 @@
 <script>
 const STORE = 'images', SHELVES = 'imageFolders', ICON = '🖼️';
 const app = document.getElementById('app');
-// タグ区切りはカンマ・読点のみ（名前内のスペースを保持。例: 「欲守 燈真」を1タグに）
+// タグ区切りはカンマ・読点のみ（名前内のスペースを保持。例: 「山田 太郎」を1タグに）
 const parseTags = (s) => [...new Set(String(s||'').split(/[,、，]+/).map(t=>t.trim()).filter(Boolean))];
 
 // タグ候補（住人名・ノベルタイトル・既存の画像タグ）
@@ -182,7 +182,7 @@ async function renderShelfForm(id) {
   app.innerHTML = `
     <h1 class="page-title">${s ? '棚を編集' : '新しい棚'}</h1>
     <form id="sf" class="mt-3">
-      <div class="form-group"><label class="form-label">棚の名前</label><input class="form-input" name="name" value="${DS.esc(s?.name||'')}" placeholder="例: 燈真, A子×B男, 風景" required></div>
+      <div class="form-group"><label class="form-label">棚の名前</label><input class="form-input" name="name" value="${DS.esc(s?.name||'')}" placeholder="例: 主人公, A子×B男, 風景" required></div>
       <div class="form-group"><label class="form-label">条件</label>
         <select class="form-select" name="matchMode">
           <option value="any" ${s?.matchMode!=='all'?'selected':''}>いずれかのタグを含む</option>
